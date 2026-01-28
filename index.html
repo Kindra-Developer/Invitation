@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Te Invito a Jugar Valorant</title>
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+            overflow: hidden;
+        }
+
+        .card {
+            width: 400px;
+            height: 300px;
+            background-color: #ff6f61;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            position: relative;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .card h1 {
+            font-size: 36px;
+            margin: 0;
+            font-weight: bold;
+        }
+
+        .card p {
+            font-size: 18px;
+            margin: 20px 0;
+        }
+
+        .card .btn {
+            background-color: #0099ff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #007acc;
+        }
+
+        .confetti {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            background-color: transparent;
+        }
+
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #ffcc00;
+            opacity: 0;
+            animation: fall 2s infinite ease-in-out;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-100px);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>¡Te invito a jugar Valorant!</h1>
+    <p>¿Estás listo para la acción?</p>
+    <a href="https://playvalorant.com/es-mx/" target="_blank">
+    <button class="btn">¡Vamos a jugar!</button>
+</a>
+
+</div>
+
+<div class="confetti" id="confetti"></div>
+
+<script>
+    // Generar confeti
+    function createConfetti() {
+        const confettiContainer = document.getElementById('confetti');
+        for (let i = 0; i < 100; i++) {
+            const confettiPiece = document.createElement('div');
+            confettiPiece.classList.add('confetti-piece');
+            confettiPiece.style.left = `${Math.random() * 100}vw`;
+            confettiPiece.style.animationDelay = `${Math.random() * 2}s`;
+            confettiPiece.style.animationDuration = `${Math.random() * 2 + 2}s`;
+            confettiPiece.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 60%)`;
+            confettiContainer.appendChild(confettiPiece);
+        }
+    }
+
+    // Iniciar confeti
+    createConfetti();
+</script>
+
+</body>
+</html>
